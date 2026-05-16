@@ -1,0 +1,6 @@
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY compute-control-plane/build/libs/compute-control-plane-1.0.0-SNAPSHOT.jar /app/control-plane.jar
+EXPOSE 8080
+ENV COMPUTE_HTTP_PORT=8080 COMPUTE_DEFINITIONS_DIR=/definitions
+ENTRYPOINT ["java", "-jar", "/app/control-plane.jar"]

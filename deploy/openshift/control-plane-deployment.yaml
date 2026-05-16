@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: compute-control-plane
+  namespace: compute-orchestrator
+  labels:
+    app: compute-control-plane
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: compute-control-plane
+  template:
+    metadata:
+      labels:
+        app: compute-control-plane
+    spec:
+      serviceAccountName: compute-control-plane
+      containers:
+        - name: control-plane
+          image: compute-control-plane:1.0.0-SNAPSHOT
+          ports:
+            - containerPort: 8080
+          env:
+            - name: COMPUTE_NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: COMPUTE_HTTP_PORT
+              value: "8080"
+            - name: COMPUTE_DEFINITIONS_DIR
+              value: /definitions
+            - name: COMPUTE_RUNNER_IMAGE
+              value: compute-runner:1.0.0-SNAPSHOT
+          volumeMounts:
+            - name: definitions
+              mountPath: /definitions
+      volumes:
+        - name: definitions
+          configMap:
+            name: compute-definitions
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: compute-control-plane
+  namespace: compute-orchestrator
+spec:
+  selector:
+    app: compute-control-plane
+  ports:
+    - port: 80
+      targetPort: 8080

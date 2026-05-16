@@ -1,0 +1,9 @@
+id: /rates/swaps/pricer
+workloadClass: com.example.SwapPricer
+jar: file:/workloads/pricer.jar
+replicas: 2
+resources:
+  cpu: "500m"
+  memory: "512Mi"
+env:
+  REGION: emea

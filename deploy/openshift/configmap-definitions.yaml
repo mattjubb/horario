@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: compute-definitions
+  namespace: compute-orchestrator
+data:
+  service-rates-swaps-pricer.yaml: |
+    id: /rates/swaps/pricer
+    workloadClass: com.example.SwapPricer
+    jar: file:/workloads/pricer.jar
+    replicas: 2
+  job-market-data.yaml: |
+    id: /rates/eod/market-data
+    workloadClass: com.example.MarketDataJob
+    jar: file:/workloads/market-data.jar
+    schedule: "0 1 * * *"
+    dependsOn: []
+  job-curve-build.yaml: |
+    id: /rates/eod/curve-build
+    workloadClass: com.example.CurveBuildJob
+    jar: file:/workloads/curve-build.jar
+    schedule: "0 2 * * *"
+    dependsOn:
+      - /rates/eod/market-data

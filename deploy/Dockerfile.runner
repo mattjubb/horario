@@ -1,0 +1,5 @@
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY compute-runner/build/libs/compute-runner-1.0.0-SNAPSHOT.jar /app/runner.jar
+ENV WORKLOAD_CLASS="" WORKLOAD_JAR="" WORKLOAD_ARGS=""
+ENTRYPOINT ["java", "-jar", "/app/runner.jar"]

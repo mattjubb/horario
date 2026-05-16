@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compute Orchestrator</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Compute Orchestrator</h1>
+    <p class="subtitle">OpenShift compute control plane</p>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="services">Services</button>
+    <button class="tab" data-tab="jobs">Jobs</button>
+    <button class="tab" data-tab="tasks">Tasks</button>
+  </nav>
+
+  <main>
+    <section id="panel-services" class="panel active">
+      <div class="toolbar">
+        <button id="refresh-services">Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>State</th>
+            <th>Replicas</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="services-body"></tbody>
+      </table>
+    </section>
+
+    <section id="panel-jobs" class="panel">
+      <div class="toolbar">
+        <button id="refresh-jobs">Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>State</th>
+            <th>Run ID</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jobs-body"></tbody>
+      </table>
+    </section>
+
+    <section id="panel-tasks" class="panel">
+      <div class="toolbar">
+        <button id="refresh-tasks">Refresh</button>
+        <button id="submit-sample-task">Submit sample task</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>State</th>
+            <th>Updated</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="tasks-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

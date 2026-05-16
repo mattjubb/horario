@@ -1,0 +1,6 @@
+id: /rates/eod/market-data
+workloadClass: com.example.MarketDataJob
+jar: file:/workloads/market-data.jar
+schedule: "0 1 * * *"
+dependsOn: []
+timeoutSeconds: 1800

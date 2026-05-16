@@ -1,0 +1,7 @@
+id: /rates/eod/curve-build
+workloadClass: com.example.CurveBuildJob
+jar: file:/workloads/curve-build.jar
+schedule: "0 2 * * *"
+dependsOn:
+  - /rates/eod/market-data
+timeoutSeconds: 3600

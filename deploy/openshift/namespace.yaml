@@ -1,0 +1,6 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: compute-orchestrator
+  labels:
+    app.kubernetes.io/name: compute-orchestrator
